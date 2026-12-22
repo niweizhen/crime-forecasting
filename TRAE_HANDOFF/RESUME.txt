@@ -1,0 +1,1 @@
+继续当前 scp-police 训练任务。先读 TRAE_HANDOFF/00_master.md、STATE.md、08_training.md、09_evaluation.md。复核本机实际代码、清单、最近日志、锁、last.pt 和进程，确认一致后从最早未通过的阶段继续。若同一任务进程仍在运行，监控并核对日志，不要启动第二份。已经成功的任务按完整签名复用。遇到中断，从匹配的最后一个完整 epoch 恢复模型、优化器、调度器、混合精度、随机状态、最佳值和早停计数。不要把试跑权重用作正式权重，不要重新调试已经冻结的测试集。无 M 时继续 CTRL、CORE、CORE_TS 与两项基准。目标为正式训练、测试、报告和 verify_training.py 校验完成，持续更新 STATE.md。

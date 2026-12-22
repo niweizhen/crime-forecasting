@@ -1,0 +1,177 @@
+﻿order,block,channel,branch,transform,definition,mask
+1,X,c_x12,fast,log1p_minmax_train,crime_count_total / 本格·12h / x[t],c_ok
+2,D,c_s24,fast,log1p_minmax_train,crime_count_total / 本格·24h / x[t]+x[t-1],c_ok
+3,D,c_m3,fast,log1p_minmax_train,crime_count_total / 本格·3天 / mean(x[t-5:t+1]),c_ok
+4,D,c_b28,fast,log1p_minmax_train,crime_count_total / 本格·28天 / mean(x[t-56:t]),c_ok
+5,D,c_d7,fast,asinh_signed,crime_count_total / 本格·7天相对28天 / mean(x[t-14:t])-b28,c_ok
+6,D,c_half,fast,asinh_signed,crime_count_total / 本格·过去28天同半日 / (H-L)/2,c_ok
+7,D,c_week,fast,asinh_signed,crime_count_total / 本格·前4周同星期同半日 / (W-L-half)/3,c_ok
+8,D,c_err,fast,asinh_signed,crime_count_total / 本格·本期残差 / x12-(L+half+week),c_ok
+9,RING_RAW,c_n1_x12,fast,log1p_minmax_train,crime_count_total / 近环 8 格 / 有效邻格 c_x12 的均值，排除中心,c_n1_ok
+10,J,c_n1_d7,fast,asinh_signed,crime_count_total / 近环 8 格 / 有效邻格 c_d7 的均值，排除中心,c_n1_ok
+11,J,c_n1_err,fast,asinh_signed,crime_count_total / 近环 8 格 / 有效邻格 c_err 的均值，排除中心,c_n1_ok
+12,RING_RAW,c_n2_x12,fast,log1p_minmax_train,crime_count_total / 远环 16 格 / 有效邻格 c_x12 的均值，排除中心,c_n2_ok
+13,J,c_n2_d7,fast,asinh_signed,crime_count_total / 远环 16 格 / 有效邻格 c_d7 的均值，排除中心,c_n2_ok
+14,J,c_n2_err,fast,asinh_signed,crime_count_total / 远环 16 格 / 有效邻格 c_err 的均值，排除中心,c_n2_ok
+15,X,p_x12,fast,log1p_minmax_train,cfs_total / 本格·12h / x[t],p_ok
+16,D,p_s24,fast,log1p_minmax_train,cfs_total / 本格·24h / x[t]+x[t-1],p_ok
+17,D,p_m3,fast,log1p_minmax_train,cfs_total / 本格·3天 / mean(x[t-5:t+1]),p_ok
+18,D,p_b28,fast,log1p_minmax_train,cfs_total / 本格·28天 / mean(x[t-56:t]),p_ok
+19,D,p_d7,fast,asinh_signed,cfs_total / 本格·7天相对28天 / mean(x[t-14:t])-b28,p_ok
+20,D,p_half,fast,asinh_signed,cfs_total / 本格·过去28天同半日 / (H-L)/2,p_ok
+21,D,p_week,fast,asinh_signed,cfs_total / 本格·前4周同星期同半日 / (W-L-half)/3,p_ok
+22,D,p_err,fast,asinh_signed,cfs_total / 本格·本期残差 / x12-(L+half+week),p_ok
+23,RING_RAW,p_n1_x12,fast,log1p_minmax_train,cfs_total / 近环 8 格 / 有效邻格 p_x12 的均值，排除中心,p_n1_ok
+24,J,p_n1_d7,fast,asinh_signed,cfs_total / 近环 8 格 / 有效邻格 p_d7 的均值，排除中心,p_n1_ok
+25,J,p_n1_err,fast,asinh_signed,cfs_total / 近环 8 格 / 有效邻格 p_err 的均值，排除中心,p_n1_ok
+26,RING_RAW,p_n2_x12,fast,log1p_minmax_train,cfs_total / 远环 16 格 / 有效邻格 p_x12 的均值，排除中心,p_n2_ok
+27,J,p_n2_d7,fast,asinh_signed,cfs_total / 远环 16 格 / 有效邻格 p_d7 的均值，排除中心,p_n2_ok
+28,J,p_n2_err,fast,asinh_signed,cfs_total / 远环 16 格 / 有效邻格 p_err 的均值，排除中心,p_n2_ok
+29,U,p_sd_d7,fast,log1p_minmax_train,cfs_total / 本格·跨分配情景 / 三个情景下 p_d7 的总体标准差,p_ok
+30,U,p_sd_err,fast,log1p_minmax_train,cfs_total / 本格·跨分配情景 / 三个情景下 p_err 的总体标准差,p_ok
+31,X,a_x12,fast,log1p_minmax_train,arrest_total / 本格·12h / x[t],a_ok
+32,D,a_s24,fast,log1p_minmax_train,arrest_total / 本格·24h / x[t]+x[t-1],a_ok
+33,D,a_m3,fast,log1p_minmax_train,arrest_total / 本格·3天 / mean(x[t-5:t+1]),a_ok
+34,D,a_b28,fast,log1p_minmax_train,arrest_total / 本格·28天 / mean(x[t-56:t]),a_ok
+35,D,a_d7,fast,asinh_signed,arrest_total / 本格·7天相对28天 / mean(x[t-14:t])-b28,a_ok
+36,D,a_half,fast,asinh_signed,arrest_total / 本格·过去28天同半日 / (H-L)/2,a_ok
+37,D,a_week,fast,asinh_signed,arrest_total / 本格·前4周同星期同半日 / (W-L-half)/3,a_ok
+38,D,a_err,fast,asinh_signed,arrest_total / 本格·本期残差 / x12-(L+half+week),a_ok
+39,RING_RAW,a_n1_x12,fast,log1p_minmax_train,arrest_total / 近环 8 格 / 有效邻格 a_x12 的均值，排除中心,a_n1_ok
+40,J,a_n1_d7,fast,asinh_signed,arrest_total / 近环 8 格 / 有效邻格 a_d7 的均值，排除中心,a_n1_ok
+41,J,a_n1_err,fast,asinh_signed,arrest_total / 近环 8 格 / 有效邻格 a_err 的均值，排除中心,a_n1_ok
+42,RING_RAW,a_n2_x12,fast,log1p_minmax_train,arrest_total / 远环 16 格 / 有效邻格 a_x12 的均值，排除中心,a_n2_ok
+43,J,a_n2_d7,fast,asinh_signed,arrest_total / 远环 16 格 / 有效邻格 a_d7 的均值，排除中心,a_n2_ok
+44,J,a_n2_err,fast,asinh_signed,arrest_total / 远环 16 格 / 有效邻格 a_err 的均值，排除中心,a_n2_ok
+45,X,r_x12,fast,log1p_minmax_train,stop_count / 本格·12h / x[t],r_ok
+46,D,r_s24,fast,log1p_minmax_train,stop_count / 本格·24h / x[t]+x[t-1],r_ok
+47,D,r_m3,fast,log1p_minmax_train,stop_count / 本格·3天 / mean(x[t-5:t+1]),r_ok
+48,D,r_b28,fast,log1p_minmax_train,stop_count / 本格·28天 / mean(x[t-56:t]),r_ok
+49,D,r_d7,fast,asinh_signed,stop_count / 本格·7天相对28天 / mean(x[t-14:t])-b28,r_ok
+50,D,r_half,fast,asinh_signed,stop_count / 本格·过去28天同半日 / (H-L)/2,r_ok
+51,D,r_week,fast,asinh_signed,stop_count / 本格·前4周同星期同半日 / (W-L-half)/3,r_ok
+52,D,r_err,fast,asinh_signed,stop_count / 本格·本期残差 / x12-(L+half+week),r_ok
+53,RING_RAW,r_n1_x12,fast,log1p_minmax_train,stop_count / 近环 8 格 / 有效邻格 r_x12 的均值，排除中心,r_n1_ok
+54,J,r_n1_d7,fast,asinh_signed,stop_count / 近环 8 格 / 有效邻格 r_d7 的均值，排除中心,r_n1_ok
+55,J,r_n1_err,fast,asinh_signed,stop_count / 近环 8 格 / 有效邻格 r_err 的均值，排除中心,r_n1_ok
+56,RING_RAW,r_n2_x12,fast,log1p_minmax_train,stop_count / 远环 16 格 / 有效邻格 r_x12 的均值，排除中心,r_n2_ok
+57,J,r_n2_d7,fast,asinh_signed,stop_count / 远环 16 格 / 有效邻格 r_d7 的均值，排除中心,r_n2_ok
+58,J,r_n2_err,fast,asinh_signed,stop_count / 远环 16 格 / 有效邻格 r_err 的均值，排除中心,r_n2_ok
+59,U,r_sd_d7,fast,log1p_minmax_train,stop_count / 本格·跨分配情景 / 三个情景下 r_d7 的总体标准差,r_ok
+60,U,r_sd_err,fast,log1p_minmax_train,stop_count / 本格·跨分配情景 / 三个情景下 r_err 的总体标准差,r_ok
+61,Q,c_ok,fast,none,crime_count_total / 本格 / 当前及前56帧均可用且有空间覆盖,
+62,Q,c_n1_ok,fast,none,crime_count_total / 邻环1 / 该环有效格数达到名义格数的一半,
+63,Q,c_n2_ok,fast,none,crime_count_total / 邻环2 / 该环有效格数达到名义格数的一半,
+64,Q,p_ok,fast,none,cfs_total / 本格 / 当前及前56帧均可用且有空间覆盖,
+65,Q,p_n1_ok,fast,none,cfs_total / 邻环1 / 该环有效格数达到名义格数的一半,
+66,Q,p_n2_ok,fast,none,cfs_total / 邻环2 / 该环有效格数达到名义格数的一半,
+67,Q,a_ok,fast,none,arrest_total / 本格 / 当前及前56帧均可用且有空间覆盖,
+68,Q,a_n1_ok,fast,none,arrest_total / 邻环1 / 该环有效格数达到名义格数的一半,
+69,Q,a_n2_ok,fast,none,arrest_total / 邻环2 / 该环有效格数达到名义格数的一半,
+70,Q,r_ok,fast,none,stop_count / 本格 / 当前及前56帧均可用且有空间覆盖,
+71,Q,r_n1_ok,fast,none,stop_count / 邻环1 / 该环有效格数达到名义格数的一半,
+72,Q,r_n2_ok,fast,none,stop_count / 邻环2 / 该环有效格数达到名义格数的一半,
+73,QS,rd_share,static,none,GIS / 静态 / 本格市内有效面积中有报告区的面积占比,
+74,QS,rd_mix,static,none,GIS / 静态 / 按交叠面积归一后的报告区混合熵,
+75,QS,city_frac,static,none,GIS / 静态 / 城市与完整格相交的面积占比,
+76,M_VISIT,m_const,fast,log1p_minmax_train,Advan 公用事业与建筑 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+77,M_VISIT,m_manu,fast,log1p_minmax_train,Advan 制造 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+78,M_VISIT,m_sale,fast,log1p_minmax_train,Advan 零售与批发 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+79,M_VISIT,m_transp,fast,log1p_minmax_train,Advan 交通运输与仓储 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+80,M_VISIT,m_services,fast,log1p_minmax_train,Advan 商业与专业服务 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+81,M_VISIT,m_educ,fast,log1p_minmax_train,Advan 教育服务 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+82,M_VISIT,m_health,fast,log1p_minmax_train,Advan 医疗与社会援助 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+83,M_VISIT,m_recr,fast,log1p_minmax_train,Advan 艺术娱乐与休闲 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+84,M_VISIT,m_food,fast,log1p_minmax_train,Advan 住宿与餐饮 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+85,M_VISIT,m_public,fast,log1p_minmax_train,Advan 公共管理 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+86,M_VISIT,m_other,fast,log1p_minmax_train,Advan 其他服务 / 本格·12h / 组内所有已观测 POI 对应 12 个当地小时槽位求和,m_obs
+87,M_MIX,m_entropy,fast,minmax_train,Advan 场所数 / 本格·周 / 按各类不同 POI 数份额计算自然对数香农熵，周内重复,m_obs
+88,M_TIME,m_s24,fast,log1p_minmax_train,V 为11类之和 / 本格 / 最近2帧合计，含本期,m_ok
+89,M_TIME,m_m3,fast,log1p_minmax_train,V 为11类之和 / 本格 / 最近6帧均值，含本期,m_ok
+90,M_TIME,m_b28,fast,log1p_minmax_train,V 为11类之和 / 本格 / 此前56帧均值 B,m_ok
+91,M_TIME,m_d7,fast,asinh_signed,V 为11类之和 / 本格 / 此前14帧均值减 B，记为 D,m_ok
+92,M_TIME,m_half,fast,asinh_signed,V 为11类之和 / 本格 / (H-L)/2，L=B+D/2,m_ok
+93,M_TIME,m_week,fast,asinh_signed,V 为11类之和 / 本格 / (W-L-m_half)/3,m_ok
+94,M_TIME,m_err,fast,asinh_signed,V 为11类之和 / 本格 / V-(L+m_half+m_week),m_ok
+95,M_RING,m_n1_x12,fast,log1p_minmax_train,V 为11类之和 / 近环 / 有效邻格 V 的均值，排除中心,m_n1_ok
+96,M_RING,m_n1_d7,fast,asinh_signed,V 为11类之和 / 近环 / 有效邻格 m_d7 的均值，排除中心,m_n1_ok
+97,M_RING,m_n1_err,fast,asinh_signed,V 为11类之和 / 近环 / 有效邻格 m_err 的均值，排除中心,m_n1_ok
+98,M_RING,m_n2_x12,fast,log1p_minmax_train,V 为11类之和 / 远环 / 有效邻格 V 的均值，排除中心,m_n2_ok
+99,M_RING,m_n2_d7,fast,asinh_signed,V 为11类之和 / 远环 / 有效邻格 m_d7 的均值，排除中心,m_n2_ok
+100,M_RING,m_n2_err,fast,asinh_signed,V 为11类之和 / 远环 / 有效邻格 m_err 的均值，排除中心,m_n2_ok
+101,M_Q,m_obs,fast,none,覆盖与发布记录 / 本格或邻环 / 该周本格有核验过的观测，按实验时点可用,
+102,M_Q,m_ok,fast,none,覆盖与发布记录 / 本格或邻环 / 本格当前及前56帧均可用,
+103,M_Q,m_n1_ok,fast,none,覆盖与发布记录 / 本格或邻环 / 近环至少4格 m_ok=1,
+104,M_Q,m_n2_ok,fast,none,覆盖与发布记录 / 本格或邻环 / 远环至少8格 m_ok=1,
+105,S,pct_female,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+106,S,median_age_male,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+107,S,median_age_female,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+108,S,pct_white_alone,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+109,S,pct_black_african_american,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+110,S,pct_american_indian_alaska_native,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+111,S,pct_asian_alone,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+112,S,pct_native_hawaiian_other,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+113,S,pct_other_race_alone,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+114,S,pct_employed_16plus,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+115,S,pct_unemployed_16plus,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+116,S,pct_armed_forces_16plus,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+117,S,pct_not_in_labor_force,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+118,S,median_household_income,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+119,S,pct_no_schooling_25plus,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+120,S,pct_high_school_diploma,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+121,S,pct_bachelor_degree,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+122,S,pct_professional_school_degree,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+123,S,pct_male_never_married,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+124,S,pct_male_currently_married,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+125,S,pct_male_widowed,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+126,S,pct_male_divorced,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+127,S,pct_female_never_married,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+128,S,pct_female_currently_married,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+129,S,pct_female_widowed,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+130,S,pct_female_divorced,socioeconomic,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+131,G,rd_area_km2_weighted,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+132,G,grid_rd_overlap_ratio_max,static,none,沿用阶段2同名字段，按02、04修订口径,
+133,G,rd_mapping_available,static,none,沿用阶段2同名字段，按02、04修订口径,
+134,B,building_coverage_ratio,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+135,B,building_count_density,static,log1p_minmax_train,沿用阶段2同名字段，按02、04修订口径,
+136,B,building_height_mean,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+137,B,building_height_range,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+138,B,building_volume_density,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+139,B,building_shape_area_index,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+140,B,building_height_dispersion,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+141,N,road_length_density_500m,static,log1p_minmax_train,沿用阶段2同名字段，按02、04修订口径,
+142,N,intersection_density_500m,static,log1p_minmax_train,沿用阶段2同名字段，按02、04修订口径,
+143,N,major_road_share_500m,static,none,沿用阶段2同名字段，按02、04修订口径,
+144,N,network_connectivity_500m,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+145,N,distance_to_nearest_police_station,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+146,N,police_station_count_500m,static,log1p_minmax_train,沿用阶段2同名字段，按02、04修订口径,
+147,POI,crime_attractor_count_200m,static,log1p_minmax_train,沿用阶段2同名字段，按02、04修订口径,
+148,POI,poi_category_entropy_500m,static,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+149,T,is_weekend,temporal,none,沿用阶段2同名字段，按02、04修订口径,
+150,T,is_public_holiday,temporal,none,沿用阶段2同名字段，按02、04修订口径,
+151,T,is_holiday_adjacent,temporal,none,沿用阶段2同名字段，按02、04修订口径,
+152,T,is_half_day_pm,temporal,none,沿用阶段2同名字段，按02、04修订口径,
+153,T,dow_sin,temporal,none,沿用阶段2同名字段，按02、04修订口径,
+154,T,dow_cos,temporal,none,沿用阶段2同名字段，按02、04修订口径,
+155,T,doy_sin,temporal,none,沿用阶段2同名字段，按02、04修订口径,
+156,T,doy_cos,temporal,none,沿用阶段2同名字段，按02、04修订口径,
+157,T,temperature_2m_mean_current,temporal,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+158,T,precipitation_sum_current,temporal,log1p_minmax_train,沿用阶段2同名字段，按02、04修订口径,
+159,T,relative_humidity_mean_current,temporal,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+160,T,wind_speed_10m_mean_current,temporal,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+161,T,cloud_cover_mean_current,temporal,minmax_train,沿用阶段2同名字段，按02、04修订口径,
+162,T,major_event_count_current,temporal,log1p_minmax_train,沿用阶段2同名字段，按02、04修订口径,
+163,TX,temperature_change_24h,temporal,asinh_signed,temp[t] − temp[t−2],
+164,TX,temperature_mean_3d,temporal,minmax_train,mean(temp[t−5:t+1]),
+165,TX,temperature_anomaly_28d,temporal,asinh_signed,temp[t] − H28(temp),
+166,TX,precipitation_sum_24h,temporal,log1p_minmax_train,sum(rain[t−1:t+1]),
+167,TX,precipitation_sum_7d,temporal,log1p_minmax_train,sum(rain[t−13:t+1]),
+168,TX,precipitation_anomaly_28d,temporal,asinh_signed,rain[t] − H28(rain),
+169,TX,humidity_change_24h,temporal,asinh_signed,humidity[t] − humidity[t−2],
+170,TX,wind_speed_anomaly_28d,temporal,asinh_signed,wind[t] − H28(wind),
+171,TX,event_count_3d,temporal,log1p_minmax_train,过去6帧内至少活跃一次的独立活动数，含本期,
+172,TX,event_anomaly_28d,temporal,asinh_signed,events[t] − H28(events),
+173,SX,acs_data_age,socioeconomic,minmax_train,使用年份减ACS估计期末年，年,
+174,SX,acs_coverage_ratio,socioeconomic,none,有效交叠并集面积除格内市域面积,
+175,SX,acs_overlap_count,socioeconomic,minmax_train,正面积交叠的不同人口统计区数,
+176,SX,acs_allocation_uncertainty,socioeconomic,minmax_train,同一格年度的两套融合口径差异，见04,
