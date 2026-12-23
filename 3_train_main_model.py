@@ -1353,12 +1353,14 @@ def run_smoke(device: torch.device) -> dict:
     return report
 
 
-device = select_device(DEVICE_PREF)
-if MODE == "smoke":
-    run_smoke(device)
-elif MODE == "fit":
-    run_fit(device)
-elif MODE == "evaluate":
-    run_evaluate(device)
-else:
-    raise ValueError(f"未知 MODE={MODE}; 可选 smoke/fit/evaluate")
+if __name__ == "__main__":
+    # 第二阶段消融以模块方式导入本文件的模型与训练函数，避免导入时触发首轮流程
+    device = select_device(DEVICE_PREF)
+    if MODE == "smoke":
+        run_smoke(device)
+    elif MODE == "fit":
+        run_fit(device)
+    elif MODE == "evaluate":
+        run_evaluate(device)
+    else:
+        raise ValueError(f"未知 MODE={MODE}; 可选 smoke/fit/evaluate")

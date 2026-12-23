@@ -1,0 +1,10 @@
+{
+  "data_signature": "38c014567ede95b27afef08dc82b7e10b6b92c1318930b690958d49b524572bd",
+  "split_signature": "492d30f671a52bc6a777da2776ab05774fb4ad56434250fe89289b573d5b75e2",
+  "target_signature": "a5cbb85672887cfceec1cf8232527fac6a0161cb5b16b90e025ac86c3cbdd0ef",
+  "split_counts": {
+    "train": 2394,
+    "validation": 457,
+    "test": 544
+  }
+}

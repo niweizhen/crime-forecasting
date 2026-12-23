@@ -1,0 +1,25 @@
+﻿experiment,blocks,allocation,mobility,fast,temporal,socioeconomic,static,total,compare,usage
+F00,X+Q+QS+T,area,none,16,14,0,3,33,,四源消融
+F10,X+D+Q+QS+T,area,none,44,14,0,3,61,F00,四源消融
+F01,X+RING_RAW+Q+QS+T,area,none,24,14,0,3,41,F00,四源消融
+F11,X+D+RING_RAW+Q+QS+T,area,none,52,14,0,3,69,F10 / F01,四源消融
+FJ,X+D+RING_RAW+J+Q+QS+T,area,none,68,14,0,3,85,F11,四源消融
+FM,X+D+RING_RAW+J+Q+QS+T,mean3,none,68,14,0,3,85,FJ,四源消融
+FU,X+D+RING_RAW+J+U+Q+QS+T,mean3,none,72,14,0,3,89,FM,四源消融
+CTRL,X+Q+QS+T+S+G+B+N+POI,area,none,16,14,26,21,77,,首轮参照
+CORE,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI,mean3,none,72,14,26,21,133,CTRL / FU,首轮主体
+TPLUS,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+TX,mean3,none,72,24,26,21,143,CORE,T扩展
+SPLUS,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+SX,mean3,none,72,14,30,21,137,CORE,S扩展
+CORE_TS,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+TX+SX,mean3,none,72,24,30,21,147,TPLUS / SPLUS,首轮完整
+AM0,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI,mean3,cohort,72,14,26,21,133,,M共同样本对照
+AM0q,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q,mean3,observed,76,14,26,21,137,AM0,M共同样本对照
+AM1,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q+M_MIX,mean3,observed,77,14,26,21,138,AM0q,M共同样本对照
+AM2,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q+M_VISIT,mean3,observed,87,14,26,21,148,AM0q,M共同样本对照
+AM3,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q+M_VISIT+M_MIX,mean3,observed,88,14,26,21,149,AM1 / AM2,M共同样本对照
+AM4,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q+M_VISIT+M_MIX+M_TIME,mean3,observed,95,14,26,21,156,AM3,M共同样本对照
+AM5,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q+M_VISIT+M_MIX+M_TIME+M_RING,mean3,observed,101,14,26,21,162,AM4,M共同样本对照
+ALL_TS,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q+M_VISIT+M_MIX+M_TIME+M_RING+TX+SX,mean3,observed,101,24,30,21,176,AM5 / CORE_TS同样本重跑,含M完整
+WM00,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q,mean3,intersection,76,14,26,21,137,,动态分配因子实验
+WM01,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q,mean4,intersection,76,14,26,21,137,WM00,动态分配因子实验
+WM10,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q+M_VISIT+M_MIX+M_TIME+M_RING,mean3,intersection,101,14,26,21,162,WM00,动态分配因子实验
+WM11,X+D+RING_RAW+J+U+Q+QS+T+S+G+B+N+POI+M_Q+M_VISIT+M_MIX+M_TIME+M_RING,mean4,intersection,101,14,26,21,162,WM01 / WM10,动态分配因子实验

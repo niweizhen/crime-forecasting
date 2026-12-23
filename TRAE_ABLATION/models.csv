@@ -1,0 +1,18 @@
+﻿phase,experiment,base,allocation,total,active,zero_fast
+reuse,CTRL,CTRL,area,77,77,
+reuse,CORE,CORE,mean3,133,133,
+reuse,CORE_TS,CORE_TS,mean3,147,147,
+A,TPLUS,TPLUS,mean3,143,143,
+A,SPLUS,SPLUS,mean3,137,137,
+A,DROP_U,CORE,mean3,133,129,p_sd_d7 p_sd_err r_sd_d7 r_sd_err
+A,AREA_NO_U,CORE,area,133,129,p_sd_d7 p_sd_err r_sd_d7 r_sd_err
+A,DROP_J,CORE,mean3,133,117,c_n1_d7 c_n1_err c_n2_d7 c_n2_err p_n1_d7 p_n1_err p_n2_d7 p_n2_err a_n1_d7 a_n1_err a_n2_d7 a_n2_err r_n1_d7 r_n1_err r_n2_d7 r_n2_err
+A,DROP_RING,CORE,mean3,133,109,c_n1_x12 c_n1_d7 c_n1_err c_n2_x12 c_n2_d7 c_n2_err p_n1_x12 p_n1_d7 p_n1_err p_n2_x12 p_n2_d7 p_n2_err a_n1_x12 a_n1_d7 a_n1_err a_n2_x12 a_n2_d7 a_n2_err r_n1_x12 r_n1_d7 r_n1_err r_n2_x12 r_n2_d7 r_n2_err
+B,DROP_NEAR,CORE,mean3,133,121,c_n1_x12 c_n1_d7 c_n1_err p_n1_x12 p_n1_d7 p_n1_err a_n1_x12 a_n1_d7 a_n1_err r_n1_x12 r_n1_d7 r_n1_err
+B,DROP_FAR,CORE,mean3,133,121,c_n2_x12 c_n2_d7 c_n2_err p_n2_x12 p_n2_d7 p_n2_err a_n2_x12 a_n2_d7 a_n2_err r_n2_x12 r_n2_d7 r_n2_err
+B,DROP_D7,CORE,mean3,133,129,c_d7 p_d7 a_d7 r_d7
+B,DROP_HALF,CORE,mean3,133,129,c_half p_half a_half r_half
+B,DROP_WEEK,CORE,mean3,133,129,c_week p_week a_week r_week
+B,DROP_ERR,CORE,mean3,133,129,c_err p_err a_err r_err
+B,LOCAL_D,CORE,mean3,133,105,c_n1_x12 c_n1_d7 c_n1_err c_n2_x12 c_n2_d7 c_n2_err p_n1_x12 p_n1_d7 p_n1_err p_n2_x12 p_n2_d7 p_n2_err p_sd_d7 p_sd_err a_n1_x12 a_n1_d7 a_n1_err a_n2_x12 a_n2_d7 a_n2_err r_n1_x12 r_n1_d7 r_n1_err r_n2_x12 r_n2_d7 r_n2_err r_sd_d7 r_sd_err
+B,LOCAL_X,CORE,mean3,133,77,c_s24 c_m3 c_b28 c_d7 c_half c_week c_err c_n1_x12 c_n1_d7 c_n1_err c_n2_x12 c_n2_d7 c_n2_err p_s24 p_m3 p_b28 p_d7 p_half p_week p_err p_n1_x12 p_n1_d7 p_n1_err p_n2_x12 p_n2_d7 p_n2_err p_sd_d7 p_sd_err a_s24 a_m3 a_b28 a_d7 a_half a_week a_err a_n1_x12 a_n1_d7 a_n1_err a_n2_x12 a_n2_d7 a_n2_err r_s24 r_m3 r_b28 r_d7 r_half r_week r_err r_n1_x12 r_n1_d7 r_n1_err r_n2_x12 r_n2_d7 r_n2_err r_sd_d7 r_sd_err

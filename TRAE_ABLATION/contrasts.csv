@@ -1,0 +1,17 @@
+﻿without,with,factor
+CORE,TPLUS,增加时间背景扩展 TX10
+CORE,SPLUS,增加社会经济质量 SX4
+SPLUS,CORE_TS,已有 SX 时增加 TX
+TPLUS,CORE_TS,已有 TX 时增加 SX
+DROP_U,CORE,加入四项空间分配差异 U
+AREA_NO_U,DROP_U,无 U 时将面积分配切换为三情景均值
+DROP_J,CORE,加入邻环趋势与异常
+DROP_RING,DROP_J,只增加两环当期值
+DROP_RING,CORE,加入全部邻环数值
+DROP_NEAR,CORE,加入近环数值
+DROP_FAR,CORE,加入远环数值
+DROP_D7,CORE,直接输入本格 7 日趋势
+DROP_HALF,CORE,直接输入本格半日周期项
+DROP_WEEK,CORE,直接输入本格周周期项
+DROP_ERR,CORE,直接输入本格异常残差
+LOCAL_X,LOCAL_D,不含邻环数值和 U 时加入全部本格时间派生量
